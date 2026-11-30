@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from database import koneksi
 
+
 def tampilkan_menu():
     st.sidebar.title("Aplikasi Manajemen Barang 📦")
 
@@ -26,21 +27,17 @@ def tampilkan_menu():
         st.title("Tambah Data Barang")
 
         nama_barang = st.text_input("Nama Barang", key="input_nama")
-        kategori = st.selectbox(
-            "Kategori",
-            ["Elektronik", "Alat Tulis", "Perabot", "Lainnya"],
-            key="input_kategori"
-        )
+        kategori = st.text_input("Kategori", key="input_kategori")
         stok = st.number_input("Stok", min_value=0, step=1, key="input_stok")
         harga = st.number_input("Harga", min_value=0, step=1000, key="input_harga")
 
         if st.button("Siapkan Data"):
-            if nama_barang.strip() == "" or harga <= 0:
-                st.warning("Nama barang dan harga harus diisi!")
+            if nama_barang.strip() == "" or kategori.strip() == "" or harga <= 0:
+                st.warning("Nama barang, kategori, dan harga harus diisi!")
             else:
                 st.session_state["draft"] = {
-                    "nama_barang": nama_barang,
-                    "kategori": kategori,
+                    "nama_barang": nama_barang.strip(),
+                    "kategori": kategori.strip(),
                     "stok": int(stok),
                     "harga": int(harga),
                 }
@@ -55,7 +52,7 @@ def tampilkan_menu():
         draft = st.session_state.get("draft")
 
         if draft is None:
-            st.info("Data berhasil ditambahkan! Silakan buka menu Simpan Data.")
+            st.info("Belum ada data yang disiapkan. Isi dulu di menu 'Tambah Data'.")
         else:
             st.write("Data yang akan disimpan:")
             st.table(pd.DataFrame([{
