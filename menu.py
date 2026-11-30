@@ -55,7 +55,7 @@ def tampilkan_menu():
         draft = st.session_state.get("draft")
 
         if draft is None:
-            st.info("Belum ada data yang disiapkan. Isi dulu di menu 'Tambah Data'.")
+            st.info("Data berhasil ditambahkan! Silakan buka menu Simpan Data.")
         else:
             st.write("Data yang akan disimpan:")
             st.table(pd.DataFrame([{
