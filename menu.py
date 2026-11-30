@@ -96,7 +96,7 @@ def tampilkan_menu():
                 baris,
                 columns=["ID", "Nama Barang", "Kategori", "Stok", "Harga"]
             )
-            st.dataframe(data, use_container_width=True)
+            st.dataframe(data, use_container_width=True, hide_index=True)
             st.write("Jumlah Barang:", len(data))
         except Exception as e:
             st.error("Gagal mengambil data barang:")
