@@ -3,7 +3,7 @@ import pandas as pd
 from database import koneksi
 
 def tampilkan_menu():
-    st.sidebar.title("📦 Manajemen Barang")
+    st.sidebar.title("Aplikasi Manajemen Barang 📦")
 
     pilihan = st.sidebar.selectbox(
         "Pilih Menu",
@@ -14,7 +14,7 @@ def tampilkan_menu():
     # BERANDA
     # =========================
     if pilihan == "Beranda":
-        st.title("📦 Aplikasi Manajemen Barang")
+        st.title("Aplikasi Manajemen Barang 📦")
         st.success("Selamat Datang, " + st.session_state["username"] + "!")
         st.write("Aplikasi ini digunakan untuk mencatat dan melihat data barang.")
         st.write("Gunakan menu di samping: Tambah Data, Simpan Data, dan Lihat Data.")
