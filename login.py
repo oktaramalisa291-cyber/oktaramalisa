@@ -8,7 +8,7 @@ if "username" not in st.session_state:
     st.session_state["username"] = ""
 
 if not st.session_state["login"]:
-    st.title("📦 Aplikasi Manajemen Barang")
+    st.title("Aplikasi Manajemen Barang 📦")
 
     pilihan = st.radio("Pilih Aktivitas", ["Login", "Register"], horizontal=True)
 
