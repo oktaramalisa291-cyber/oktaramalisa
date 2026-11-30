@@ -17,6 +17,7 @@ def tampilkan_menu():
     if pilihan == "Beranda":
         st.title("Aplikasi Manajemen Barang 📦")
         st.success("Selamat Datang, " + st.session_state["username"] + "!")
+        st.ballons()
         st.write("Aplikasi ini digunakan untuk mencatat dan melihat data barang.")
         st.write("Gunakan menu di samping: Tambah Data, Simpan Data, dan Lihat Data.")
 
